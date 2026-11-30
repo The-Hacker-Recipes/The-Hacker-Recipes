@@ -19,7 +19,7 @@ In [their research papers](https://posts.specterops.io/certified-pre-owned-d9591
  * related to [access control vulnerabilities](access-controls.md)
  * based on an NTLM relay vulnerability related to the [web and RPC endpoints of AD CS](unsigned-endpoints.md)
 * Domain persistence (dubbed DPERSIST1 to DPERSIST3)
- * by [forging certificates with a stolen CA certificates](certificate-authority.md#stolen-ca)
+ * by [forging certificates with a stolen CA certificate](certificate-authority.md#stolen-ca)
  * by trusting rogue CA certificates
  * by [maliciously creating vulnerable access controls](../../persistence/dacl)
 
@@ -87,7 +87,7 @@ netexec ldap "$DC_HOST" -d "$DOMAIN" -u "$USER" -p "$PASSWORD" -M adcs
 
 === windapsearch
 
-[windapsearch ](https://github.com/ropnop/windapsearch)(Python) can be used to manually to the LDAP query.
+[windapsearch ](https://github.com/ropnop/windapsearch)(Python) can be used to manually perform the LDAP query.
 
 ```bash
 windapsearch -m custom --filter '(objectCategory=pKIEnrollmentService)' --base "$BASE_DN" --attrs dn,dnshostname --dc "$DC_HOST" -d "$DOMAIN" -u "$USER" -p "$PASSWORD"
@@ -96,7 +96,7 @@ windapsearch -m custom --filter '(objectCategory=pKIEnrollmentService)' --base "
 
 === ntlmrelayx
 
-With [Impacket](https://github.com/SecureAuthCorp/impacket)'s [ntlmrelayx](https://github.com/SecureAuthCorp/impacket/blob/master/examples/ntlmrelayx.py) (Python), thanks to [SAERXCIT](https://twitter.com/saerxcit) ([PR#1214](https://github.com/SecureAuthCorp/impacket/pull/1214)), it is possible to gather information regarding ADCS like the name and host of the CA, the certificate templates enrollment rights for those allowing client authentication and not requiring manager approval, etc. With ntlmrelayx, these information can be gathered through a relayed LDAP session.
+With [Impacket](https://github.com/SecureAuthCorp/impacket)'s [ntlmrelayx](https://github.com/SecureAuthCorp/impacket/blob/master/examples/ntlmrelayx.py) (Python), thanks to [SAERXCIT](https://twitter.com/saerxcit) ([PR#1214](https://github.com/SecureAuthCorp/impacket/pull/1214)), it is possible to gather information regarding ADCS like the name and host of the CA, the certificate templates enrollment rights for those allowing client authentication and not requiring manager approval, etc. With ntlmrelayx, this information can be gathered through a relayed LDAP session.
 
 ```bash
 ntlmrelayx -t "ldap://$DC_HOST" --dump-adcs

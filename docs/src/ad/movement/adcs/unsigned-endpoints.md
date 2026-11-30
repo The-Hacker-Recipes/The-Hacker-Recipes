@@ -52,7 +52,7 @@ ntlmrelayx -t http://$PKI.$DOMAIN/certsrv/certfnsh.asp --adcs --template "Templa
 > 
 > For instance, if the relayed principal is a domain controller, the `DomainController` template must be specified.
 
-[Certipy](https://github.com/ly4k/Certipy) (Python) can be used to enumerate information regarding the certificate templates (EKUs allowing for authentication, allowing low-priv users to enroll, etc.) and identify enabled HTTP endpoint ([how to enumerate](./#attack-paths)).
+[Certipy](https://github.com/ly4k/Certipy) (Python) can be used to enumerate information regarding the certificate templates (EKUs allowing for authentication, allowing low-priv users to enroll, etc.) and identify enabled HTTP endpoints ([how to enumerate](./#attack-paths)).
 
 ```bash
 # find ESC8-vulnerable CAs
@@ -144,7 +144,7 @@ Once incoming NTLM authentications are relayed and authenticated sessions abused
 
 === Windows
 
-_From Windows systems, at the time of writing (April 24th, 2024) no tool permits to identify and exploit the ESC11 vulnerability. Look at the UNIX-like tab to perform the exploitation._
+_From Windows systems, at the time of writing (April 24th, 2024) no tool allows identifying and exploiting the ESC11 vulnerability. Look at the UNIX-like tab to perform the exploitation._
 
 :::
 
