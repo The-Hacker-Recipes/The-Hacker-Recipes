@@ -7,7 +7,7 @@ category: ad
 
 ## Theory
 
-"Group Policy" is a management feature of Active Directory. It allows admins to manage computers and users. Group Policy Objetcs (GPOs) make up Group Policies. GPOs are associated to AD objects (sites, domains, organizational units (OUs)).
+"Group Policy" is a management feature of Active Directory. It allows admins to manage computers and users. Group Policy Objects (GPOs) make up Group Policies. GPOs are associated to AD objects (sites, domains, organizational units (OUs)).
 
 > Group Policies can include security options, registry keys, software installation, and scripts for startup and shutdown and domain members refresh group policy settings every 90 minutes by default (5 minutes for Domain Controllers). This means that Group Policy enforces configured settings on the targeted computer.
 >
@@ -96,7 +96,7 @@ Domain members refresh group policy settings every 90 minutes by default but it 
 
 ### Other exploitation paths
 
-In addition to the aforementioned exploitation paths, GPOs can be abused in other ways: leveraging logon/logoff scripts, using registry for autoruns, installing .msi, edit services and similar code execution avenues.
+In addition to the aforementioned exploitation paths, GPOs can be abused in other ways: leveraging logon/logoff scripts, using registry for autoruns, installing .msi, editing services and similar code execution avenues.
 
 ## Resources
 

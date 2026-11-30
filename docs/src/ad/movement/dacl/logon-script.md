@@ -8,7 +8,7 @@ category: ad
 > [!NOTE]
 > It is worth noting that during lab testing, I couldn't find a way to practice this scenario. Since I didn't find practical enough resources on the Internet, feel free to reach out if you manage to exploit this.
 
-This abuse can be carried out when controlling an object that has a `GenericAll` or `GenericWrite` over the target, or a `WriteProperty` premission over the target's logon script attribute (i.e. `scriptPath` or `msTSInitialProgram`).
+This abuse can be carried out when controlling an object that has a `GenericAll` or `GenericWrite` over the target, or a `WriteProperty` permission over the target's logon script attribute (i.e. `scriptPath` or `msTSInitialProgram`).
 
 The attacker can make the user execute a custom script at logon.
 

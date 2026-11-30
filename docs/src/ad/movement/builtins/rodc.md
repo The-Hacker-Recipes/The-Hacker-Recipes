@@ -12,7 +12,7 @@ category: ad
 >
 > (By Elad Shamir on [specterops.io](https://posts.specterops.io/at-the-edge-of-tier-zero-the-curious-case-of-the-rodc-ef5f1799ca06))
 
-RODC holds a read-only filtered copy of the Active Directory database with all the sensitives attributes deleted, like the LAPS passwords (this refers to [RODC Filtered Attribute Set](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/cc753459(v=ws.10)#rodc-fas) (FAS)), and cache only specific credentials. 
+RODC holds a read-only filtered copy of the Active Directory database with all the sensitive attributes deleted, like the LAPS passwords (this refers to [RODC Filtered Attribute Set](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/cc753459(v=ws.10)#rodc-fas) (FAS)), and cache only specific credentials. 
 
 ### RODC Management
 

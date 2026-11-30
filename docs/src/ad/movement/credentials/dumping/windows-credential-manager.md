@@ -18,7 +18,7 @@ Windows Credential Manager is a built-in feature that securely stores sensitive 
 
 ## Practice 
 
-From Windows systems, `vaultcmd.exe` can be used to enumerate, check and list Microsoft Credentials. However, this tool does not allow to see clear text passwords as it is an official, native, Windows program.
+From Windows systems, `vaultcmd.exe` can be used to enumerate, check and list Microsoft Credentials. However, this tool does not allow seeing clear text passwords as it is an official, native, Windows program.
 
 ```powershell
 #enumerate current Windows safes available
@@ -31,7 +31,7 @@ VaultCmd /listproperties:"$VAULT_NAME"
 VaultCmd /listcreds:"$VAULT_NAME"
 ```
 
-The vault can be dumped in with [Get-WebCredentials.ps1](https://github.com/samratashok/nishang/blob/master/Gather/Get-WebCredentials.ps1) (PowerShell) .
+The vault can be dumped with [Get-WebCredentials.ps1](https://github.com/samratashok/nishang/blob/master/Gather/Get-WebCredentials.ps1) (PowerShell) .
 
 ```powershell
 powershell -ex bypass

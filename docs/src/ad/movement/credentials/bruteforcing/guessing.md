@@ -12,7 +12,7 @@ There are scenarios where testers need to operate credential guessing for latera
 
 There are three major types of credential guessing.
 
-* Common passwords: a list of common passwords (admin, backup, qwerty, ...) are tested against one or more users. This technique is to be used with care since it can cause lockouts and a lot of noise, depending on the target organization's policies.
+* Common passwords: a list of common passwords (admin, backup, qwerty, ...) is tested against one or more users. This technique is to be used with care since it can cause lockouts and a lot of noise, depending on the target organization's policies.
 * Default passwords: certain technologies come with default passwords that are often left unchanged. This technique is similar to the "common passwords" technique, but generates less noise and has fewer chances of locking out an account.
 * Situational guessing: there are many cases where user passwords are not common and yet easily guessable when knowing the organization's vocabulary and context.
 
