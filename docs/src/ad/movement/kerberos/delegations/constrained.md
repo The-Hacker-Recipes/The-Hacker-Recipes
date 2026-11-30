@@ -31,7 +31,7 @@ Once the final Service Ticket is obtained, it can be used with [Pass-the-Ticket]
 ![](<assets/KCD with Protocol Transition ADUC settings.png>)
 Domain Controller > Active Directory Users and Computers > delegation properties of a user{.caption}
 
-If a service is configured with constrained delegation with protocol transition, then it can obtain a service ticket on behalf of a user by combining S4U2self and S4U2proxy requests, as long as the user is not sensitive for delegation, or a member of the "Protected Users" group. The service ticket can then be used with [pass-the-ticket](../pass-the/ptt.md). This process is similar to [resource-based contrained delegation](rbcd.md) exploitation.
+If a service is configured with constrained delegation with protocol transition, then it can obtain a service ticket on behalf of a user by combining S4U2self and S4U2proxy requests, as long as the user is not sensitive for delegation, or a member of the "Protected Users" group. The service ticket can then be used with [pass-the-ticket](../pass-the/ptt.md). This process is similar to [resource-based constrained delegation](rbcd.md) exploitation.
 
 > [!TIP]
 > See the [rbcd.md](rbcd.md) article for more insight.
@@ -77,7 +77,7 @@ Domain Controller > Active Directory Users and Computers > delegation properties
 
 If a service is configured with constrained delegation without protocol transition (i.e. set with "Kerberos only"), then S4U2self requests won't result in forwardable service tickets, hence failing at providing the requirement for S4U2proxy to work.
 
-This means the service cannot, by itself, obtain a forwardable ticket for a user to itself (i.e. what S4U2Self is used for). A service ticket will be obtained, but it won't be forwardable. And S4U2Proxy usually needs an forwardable ST to work.
+This means the service cannot, by itself, obtain a forwardable ticket for a user to itself (i.e. what S4U2Self is used for). A service ticket will be obtained, but it won't be forwardable. And S4U2Proxy usually needs a forwardable ST to work.
 
 There are two known ways attackers can use to bypass this and obtain a forwardable ticket, on behalf of a user, to the requesting service (i.e. what S4U2Self would be used for):
 

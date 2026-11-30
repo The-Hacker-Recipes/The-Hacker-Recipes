@@ -44,7 +44,7 @@ All the aforementioned attacks (red blocks) are detailed in the child notes, exc
 
 > [!TIP] ACE inheritance
 > 
-> If attacker can write an ACE (`WriteDacl`) for a container or organisational unit (OU), if inheritance flags are added (`0x01+ 0x02`) to the ACE, and inheritance is enabled for an object in that container/OU, the ACE will be applied to it. By default, all the objects with `AdminCount=0` will inherit ACEs from their parent container/OU.
+> If an attacker can write an ACE (`WriteDacl`) for a container or organisational unit (OU), if inheritance flags are added (`0x01+ 0x02`) to the ACE, and inheritance is enabled for an object in that container/OU, the ACE will be applied to it. By default, all the objects with `AdminCount=0` will inherit ACEs from their parent container/OU.
 > 
 > Impacket's dacledit (Python) can be used with the `-inheritance` flag for that purpose ([PR#1291](https://github.com/fortra/impacket/pull/1291)).
 
@@ -59,7 +59,7 @@ All the aforementioned attacks (red blocks) are detailed in the child notes, exc
 
 ### BloodHound ACE edges
 
-[BloodHound](../../recon/bloodhound/index) has the ability to map abuse paths, with some that rely on DACL abuse. The following edges are not includes in the mindmap above:
+[BloodHound](../../recon/bloodhound/index) has the ability to map abuse paths, with some that rely on DACL abuse. The following edges are not included in the mindmap above:
 
 * `AddKeyCredentialLink`, a write permission on an object's `Key-Credential-Link` attribute, for [Shadow Credentials](../kerberos/shadow-credentials.md) attacks
 * `WriteSPN`, a write permission on an object's `Service-Principal-Name` attribute, for [targeted Kerberoasting](targeted-kerberoasting.md) and [SPN jacking](../kerberos/spn-jacking.md) attacks
@@ -68,7 +68,7 @@ All the aforementioned attacks (red blocks) are detailed in the child notes, exc
 * `SyncLAPSPassword`, both `DS-GetChanges` and `DS-GetChangesInFilteredSet`, for [synchronizing LAPS password](readlapspassword.md) domain-wise
 * `WriteAccountRestrictions`, which refers to the `User-Account-Restrictions` property set, which contains enough permissions to modify the `msDS-Allowed-To-Act-On-Behalf-Of-Other-Identity` attribute of the target objects, for [Kerberos RBCD](../kerberos/delegations/rbcd.md) attacks
 
-### Permisssions index
+### Permissions index
 
 The following table should help for better understanding of the ACE types and what they allow.
 
@@ -81,8 +81,8 @@ The following table should help for better understanding of the ACE types and wh
 | GenericWrite | `ADS_RIGHT_GENERIC_WRITE` | Access Right | Combination of write permissions (Self, WriteProperty) among other things. |
 | WriteProperty | `ADS_RIGHT_DS_WRITE_PROP` | Access Right | Edit one of the object's attributes. The attribute is referenced by an "ObjectType GUID". |
 | WriteOwner | `ADS_RIGHT_WRITE_OWNER` | Access Right | Assume the ownership of the object (i.e. new owner of the victim = attacker, cannot be set to another user).With the "SeRestorePrivilege" right it is possible to specify an arbitrary owner. |
-| Self | `ADS_RIGHT_DS_SELF` | Access Right | Perform "Validated writes" (i.e. edit an attribute's value and have that value verified and validate by AD). The "Validated writes" is referenced by an "ObjectType GUID". |
-| AllExtendedRights | `ADS_RIGHT_DS_CONTROL_ACCESS` | Access Right | Peform "Extended rights". "AllExtendedRights" refers to that permission being unrestricted. This right can be restricted by specifying the extended right in the "ObjectType GUID". |
+| Self | `ADS_RIGHT_DS_SELF` | Access Right | Perform "Validated writes" (i.e. edit an attribute's value and have that value verified and validated by AD). The "Validated writes" is referenced by an "ObjectType GUID". |
+| AllExtendedRights | `ADS_RIGHT_DS_CONTROL_ACCESS` | Access Right | Perform "Extended rights". "AllExtendedRights" refers to that permission being unrestricted. This right can be restricted by specifying the extended right in the "ObjectType GUID". |
 | User-Force-Change-Password | `00299570-246d-11d0-a768-00aa006e0529` | Control Access Right (extended right) | Change the password of the object without having to know the previous one. |
 | DS-Replication-Get-Changes | `1131f6aa-9c07-11d1-f79f-00c04fc2dcd2` | Control Access Right (extended right) | One of the two extended rights needed to operate a [DCSync](https://www.thehacker.recipes/ad/movement/credentials/dumping/dcsync). |
 | DS-Replication-Get-Changes-All | `1131f6ad-9c07-11d1-f79f-00c04fc2dcd2` | Control Access Right (extended right) | One of the two extended rights needed to operate a [DCSync](https://www.thehacker.recipes/ad/movement/credentials/dumping/dcsync). |

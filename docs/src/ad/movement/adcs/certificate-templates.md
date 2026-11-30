@@ -51,7 +51,7 @@ In AD CS, the certificate template specifies how the CA should populate the `Sub
 
 #### Certificate attributes
 
-Before explaining weak and strong labels, it is important to talk about certificate attributs. The options in the "Subject Name" tab of the Windows Certificate Template Console correspond to the flags in the `msPKI-Certificate-Name-Flag` attribute of the certificate template. Flags whose names follow the pattern `CT_FLAG_SUBJECT_REQUIRE_<attribute>` relate to the information contained in the `Subject` field of the certificate, and `CT_FLAG_SUBJECT_ALT_REQUIRE_<attribute>` relates to the SAN extension.
+Before explaining weak and strong labels, it is important to talk about certificate attributes. The options in the "Subject Name" tab of the Windows Certificate Template Console correspond to the flags in the `msPKI-Certificate-Name-Flag` attribute of the certificate template. Flags whose names follow the pattern `CT_FLAG_SUBJECT_REQUIRE_<attribute>` relate to the information contained in the `Subject` field of the certificate, and `CT_FLAG_SUBJECT_ALT_REQUIRE_<attribute>` relates to the SAN extension.
 
 When a certificate template requires an attribute from the enrolled account, but the enrolled account does not have that attribute or it is not defined, the behaviour may differ. Most flags are strong requirements (i.e. enrolment fails if the attribute is not defined for the enrolled account), but there are exceptions, as shown in the table below: 
 
@@ -66,7 +66,7 @@ Some flags prevent default users/computers from enrolling in a given certificate
 
 #### Weak and strong mapping
 
-As explained before, _weak_ and _strong_ "labels" are applied to certificate mapping and will influence on the final behavior of explicit and implicit mappings during Kebreros and Schannel authentications.
+As explained before, _weak_ and _strong_ "labels" are applied to certificate mapping and will influence the final behavior of explicit and implicit mappings during Kebreros and Schannel authentications.
 
 Following [CVE-2022–26923](https://research.ifcr.dk/certifried-active-directory-domain-privilege-escalation-cve-2022-26923-9e098fe298f4) ([certifried.md](certifried.md)) discovered by [Olivier Lyak](https://twitter.com/ly4k_), Microsoft has implemented a new security extension for the issued certificates, and two new registry keys to properly deal with certificate mapping.
 
@@ -82,7 +82,7 @@ In the case of explicit mapping, the update has implemented _weak_ and _strong_ 
 
 During Kerberos authentication, the certificate mapping process will call the `StrongCertificateBindingEnforcement` registry key. This key can be equal to three values:
 
-* `0`: no strong certificate mapping is realised. The new `szOID_NTDS_CA_SECURITY_EXT` extension is not check, all explicit mappings are allowed (see comments below) and the authentication behaviour is similar to what was done before the patch. This mode is no longer effective since 11/04/2023, and indicating the value `0` in the key is now equivalent to indicating `1`
+* `0`: no strong certificate mapping is realised. The new `szOID_NTDS_CA_SECURITY_EXT` extension is not checked, all explicit mappings are allowed (see comments below) and the authentication behaviour is similar to what was done before the patch. This mode is no longer effective since 11/04/2023, and indicating the value `0` in the key is now equivalent to indicating `1`
 * `1`: default value after the patch. If explicit mapping is present, authentication is allowed. Otherwise, in the implicit case, weak mapping is authorised if the certificate does not contain an SID in the `szOID_NTDS_CA_SECURITY_EXT` extension and the account predates the certificate. This mode will end on 11/02/2025
 * `2`: only strong mapping is allowed. In implicit the `szOID_NTDS_CA_SECURITY_EXT` extension must be present and contain the object's SID, in explicit only strong types are authorised. In all other cases, authentication is refused.
 
@@ -357,11 +357,11 @@ This ESC refers to a weak configuration of the registry keys:
 #### Case 1
 
  * `StrongCertificateBindingEnforcement` set to `0`, meaning no strong mapping is performed
- * A template that specifiy client authentication is enabled (any template, like the built-in `User` template)
+ * A template that specifies client authentication is enabled (any template, like the built-in `User` template)
  * `GenericWrite` right against any account A to compromise any account B
 
 > [!WARNING]
-> At the time of writting (06/08/2022), there is no solution as a low privileged user to read the `StrongCertificateBindingEnforcement` value. It is worth to try the attack hopping the key is misconfigured.
+> At the time of writing (06/08/2022), there is no solution as a low privileged user to read the `StrongCertificateBindingEnforcement` value. It is worth to try the attack hopping the key is misconfigured.
 
 ::: tabs
 
@@ -453,11 +453,11 @@ Rubeus.exe asktgt /getcredentials /certificate:"BASE64_CERTIFICATE" /password:"C
 #### Case 2
 
  * `CertificateMappingMethods` is set to `0x4`, meaning no strong mapping is performed and only the UPN will be checked
- * A template that specifiy client authentication is enabled (any template, like the built-in `User` template)
+ * A template that specifies client authentication is enabled (any template, like the built-in `User` template)
  * `GenericWrite` right against any account A to compromise any account B without a UPN already set (machine accounts or buit-in Administrator account for example)
 
 > [!WARNING]
-> At the time of writting (06/08/2022), there is no solution as a low privileged user to read the `CertificateMappingMethods` value. It is worth to try the attack hopping the key is misconfigured.
+> At the time of writing (06/08/2022), there is no solution as a low privileged user to read the `CertificateMappingMethods` value. It is worth to try the attack hopping the key is misconfigured.
 
 ::: tabs
 
@@ -543,7 +543,7 @@ Now, authentication with the obtained certificate will be performed through Scha
 :::
 
 
-### (ESC13) Issuance policiy with privileged group linked
+### (ESC13) Issuance policy with privileged group linked
 
 For a group to be linked to an issuance policy via `msDS-OIDToGroupLink` it must meet two requirements:
 
@@ -754,7 +754,7 @@ conn.modify(
 conn.unbind()
 ```
 
-The certificate requested at the begining can then be used with [Pass-the-Certificate](../kerberos/pass-the/pass-the-certificate.md) to obtain a TGT and authenticate as the target.
+The certificate requested at the beginning can then be used with [Pass-the-Certificate](../kerberos/pass-the/pass-the-certificate.md) to obtain a TGT and authenticate as the target.
 
 The certificate mapping written can be cleaned with the following python script.
 
@@ -797,7 +797,7 @@ certutil -MergePFX .\cert-a.pem .\cert-a.pfx
 certutil -Dump -v .\cert-a.pfx
 ```
 
-Following this, the [Get-X509IssuerSerialNumberFormat](https://github.com/JonasBK/Powershell/blob/master/Get-X509IssuerSerialNumberFormat.ps1) script (PowerShell) allows to craft a X509IssuerSerialNumber mapping string well formated.
+Following this, the [Get-X509IssuerSerialNumberFormat](https://github.com/JonasBK/Powershell/blob/master/Get-X509IssuerSerialNumberFormat.ps1) script (PowerShell) allows to craft a X509IssuerSerialNumber mapping string well formatted.
 
 ```powershell
 Get-X509IssuerSerialNumberFormat -SerialNumber $SERIAL_NUMBER -IssuerDistinguishedName $ISSUER_DN
@@ -810,7 +810,7 @@ Add-AltSecIDMapping -DistinguishedName $TARGET_DN -MappingString $MAPPING_STRING
 Get-AltSecIDMapping -DistinguishedName $TARGET_DN
 ```
 
-The certificate requested at the begining can then be used with [Pass-the-Certificate](../kerberos/pass-the/pass-the-certificate.md) to obtain a TGT and authenticate as the target.
+The certificate requested at the beginning can then be used with [Pass-the-Certificate](../kerberos/pass-the/pass-the-certificate.md) to obtain a TGT and authenticate as the target.
 
 The certificate mapping written can be cleaned with [Remove-AltSecIDMapping](https://github.com/JonasBK/Powershell/blob/master/Remove-AltSecIDMapping.ps1) (PowerShell).
 

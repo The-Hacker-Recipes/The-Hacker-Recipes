@@ -143,7 +143,7 @@ KRB5CCNAME=KEYRING:persistent:$UID
 > [keyringCCacheDumper](https://github.com/Hakumarachi/keyringCCacheDumper) can automatically extract all tickets.
 
 == KCM Storage
-KCM stores credential material inside the SSSD secrets databas located at `/var/lib/sss/secrets/secrets.ldb`, typically only readable by root.
+KCM stores credential material inside the SSSD secrets database located at `/var/lib/sss/secrets/secrets.ldb`, typically only readable by root.
 
 [CCacheExtractor](https://github.com/Hakumarachi/ccacheExtractor) can be used to extract tickets:
 

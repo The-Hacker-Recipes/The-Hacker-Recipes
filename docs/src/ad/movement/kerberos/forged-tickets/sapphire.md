@@ -7,7 +7,7 @@ category: ad
 
 ## Theory
 
-Sapphire tickets are similar to [Diamond tickets](diamond.md) in the way the ticket is not forged, but instead based on a legitimate one obtained after a request. The difference lays in how the PAC is modified. The [Diamond ticket](diamond.md) approach modifies the legitimate PAC. In the Sapphire ticket approach, the PAC of another powerful user is obtained through an [S4U2self+u2u](../#s4u2self-+-u2u) trick. This PAC then replaces the one featured in the legitimate ticket. The resulting ticket is an assembly of legitimate elements, and follows a standard ticket request, which makes it then most difficult silver/golden ticket variant to detect.
+Sapphire tickets are similar to [Diamond tickets](diamond.md) in the way the ticket is not forged, but instead based on a legitimate one obtained after a request. The difference lies in how the PAC is modified. The [Diamond ticket](diamond.md) approach modifies the legitimate PAC. In the Sapphire ticket approach, the PAC of another powerful user is obtained through an [S4U2self+u2u](../#s4u2self-+-u2u) trick. This PAC then replaces the one featured in the legitimate ticket. The resulting ticket is an assembly of legitimate elements, and follows a standard ticket request, which makes it then most difficult silver/golden ticket variant to detect.
 
 ## Practice
 
@@ -25,7 +25,7 @@ From UNIX-like systems, [Impacket](https://github.com/SecureAuthCorp/impacket)'s
 
 **Nota bene**: the `-user-id` argument will be used to build the "Requestor" PAC structure, which could be needed in up-to-date environments (see warning at the bottom of this page).
 
-The arguments used to customize the PAC will be ignored (`-groups`, `-extra-sid`,`-duration`), the required domain SID (`-domain-sid`) as well as the username supplied in the positional argument (`baduser` in this case). All these information will be kept as-is from the PAC obtained beforehand using the "S4U2self + U2U" technique.
+The arguments used to customize the PAC will be ignored (`-groups`, `-extra-sid`,`-duration`), the required domain SID (`-domain-sid`) as well as the username supplied in the positional argument (`baduser` in this case). All this information will be kept as-is from the PAC obtained beforehand using the "S4U2self + U2U" technique.
 
 
 ```bash

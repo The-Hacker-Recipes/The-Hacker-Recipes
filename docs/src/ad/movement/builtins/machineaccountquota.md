@@ -115,7 +115,7 @@ Invoke-PassTheCert -Action 'DeleteObject' -LdapConnection $LdapConnection -Objec
 
 === UNIX-like
 
-The [Impacket](https://github.com/SecureAuthCorp/impacket) script [addcomputer](https://tools.thehacker.recipes/impacket/examples/addcomputer.py) (Python) can be used to create a computer account, using the credentials of a domain user the the `MachineAccountQuota` domain-level attribute is set higher than 0 (10 by default).
+The [Impacket](https://github.com/SecureAuthCorp/impacket) script [addcomputer](https://tools.thehacker.recipes/impacket/examples/addcomputer.py) (Python) can be used to create a computer account, using the credentials of a domain user the `MachineAccountQuota` domain-level attribute is set higher than 0 (10 by default).
 
 ```bash
 addcomputer.py -computer-name 'SomeName$' -computer-pass 'SomePassword' -dc-host "$DC_HOST" -domain-netbios "$DOMAIN" "$DOMAIN"/"$USER":"$PASSWORD"
@@ -153,7 +153,7 @@ With [Certipy](https://github.com/ly4k/Certipy) (Python):
 certipy account create -username "$USER"@"$DOMAIN" -password "$PASSWORD" -dc-ip "$DC_HOST" -user 'SomeName$' -pass 'SomePassword' -dns 'SomeDNS'
 ```
 
-Certipy also offers option to set the UPN (`-upn`), SAM account name (`-sam`), SPNS (`-spns`) while creating the computer.
+Certipy also offers an option to set the UPN (`-upn`), SAM account name (`-sam`), SPNS (`-spns`) while creating the computer.
 
 
 === Windows
@@ -165,7 +165,7 @@ $password = ConvertTo-SecureString $PASSWORD -AsPlainText -Force
 New-MachineAccount -MachineAccount $COMPUTER_NAME -Password $($password) -Verbose
 ```
 
-While the machine account can only be deleted by domian administrators, it can be deactivated by the creator account with the following command using the Powermad module.
+While the machine account can only be deleted by domain administrators, it can be deactivated by the creator account with the following command using the Powermad module.
 
 ```powershell
 Disable-MachineAccount -MachineAccount $COMPUTER_NAME -Verbose
@@ -188,7 +188,7 @@ StandIn.exe --computer $COMPUTER_NAME --delete
 
 
 > [!TIP]
-> Testers need to be aware that the MAQ attribute set to a non-zero value doesn't necessarily mean the users can create machine accounts. The right to add workstations to a domain can in fact be changed in the Group Policies. `Group Policy Management Console (gpmc.msc) > Domain Controllers OU > Domain Controllers Policy > Computer Configuration > Policies > Windows Settings > Security Settings > Local Policies > User Rights Assigments > Add workstations to domain`
+> Testers need to be aware that the MAQ attribute set to a non-zero value doesn't necessarily mean the users can create machine accounts. The right to add workstations to a domain can in fact be changed in the Group Policies. `Group Policy Management Console (gpmc.msc) > Domain Controllers OU > Domain Controllers Policy > Computer Configuration > Policies > Windows Settings > Security Settings > Local Policies > User Rights Assignments > Add workstations to domain`
 
 ## Resources
 

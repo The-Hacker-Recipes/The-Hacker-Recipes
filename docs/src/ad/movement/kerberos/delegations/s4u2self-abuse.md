@@ -7,7 +7,7 @@ category: ad
 
 ## Theory
 
-The following recipe shows how to abuse S4U2self for Local Privilege Escalation, or for stealthier alternative to Silver Ticket. There are other tricks based on S4U2self, using u2u (user-to-user) as well.
+The following recipe shows how to abuse S4U2self for Local Privilege Escalation, or as a stealthier alternative to Silver Ticket. There are other tricks based on S4U2self, using u2u (user-to-user) as well.
 
 ### Delegation and extensions
 
@@ -21,11 +21,11 @@ Last but not least, S4U2self can be used to produce a Service Ticket to oneself 
 
 ### Microsoft Virtual Accounts
 
-Since machine accounts have their own set of SPNs by default at their creation, S4U2self can be used by any machine account, without any supplementary configuration. If an attacker manages to execute code as `NT AUTHORITY\NETWORK SERVICE` or as any other "Microsoft Virtual Account" (e.g. `defaultapppool` or `mssqlservice`) he will be able to escalate his privileges by abusing S4U2self. This happens because this kind of accounts all act on the network as the machine itself.
+Since machine accounts have their own set of SPNs by default at their creation, S4U2self can be used by any machine account, without any supplementary configuration. If an attacker manages to execute code as `NT AUTHORITY\NETWORK SERVICE` or as any other "Microsoft Virtual Account" (e.g. `defaultapppool` or `mssqlservice`) he will be able to escalate his privileges by abusing S4U2self. This happens because these kinds of accounts all act on the network as the machine itself.
 
 ### OPSEC considerations
 
-The S4U2self abuse is not only a great way to perform Local Privilege Escalation or a lateral move, it's also an way more stealthier alternative to [Silver Tickets](../forged-tickets/silver.md) when an attacker has knowledge of a machine account's Kerberos keys. While a Silver Ticket is a Service Ticket featuring a forged PAC, the Service Ticket issued after an S4U2self request will be legitimate and will feature a valid PAC.
+The S4U2self abuse is not only a great way to perform Local Privilege Escalation or a lateral move, it's also a way more stealthy alternative to [Silver Tickets](../forged-tickets/silver.md) when an attacker has knowledge of a machine account's Kerberos keys. While a Silver Ticket is a Service Ticket featuring a forged PAC, the Service Ticket issued after an S4U2self request will be legitimate and will feature a valid PAC.
 
 ## Practice
 

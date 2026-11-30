@@ -8,13 +8,13 @@ category: ad
 
 ## Theory
 
-Attacking Active Directory domains often leads to obtaining password interesting, but either hashed or encrypted data. When this information cannot be directly leveraged for higher privileges (like with [pass-the-hash](../ntlm/pth.md), [overpass-the-hash](../kerberos/pass-the/ptk.md)), it is required to crack it.
+Attacking Active Directory domains often leads to obtaining interesting passwords, but either hashed or encrypted data. When this information cannot be directly leveraged for higher privileges (like with [pass-the-hash](../ntlm/pth.md), [overpass-the-hash](../kerberos/pass-the/ptk.md)), it is required to crack it.
 
 Cracking is an operation that can be carried out through different types of attacks:
 
 * Brute-force: every possibility for a given character set and a given length (i.e. `aaa`, `aab`, `aac`, ...) is hashed and compared against the target hash.
 * Dictionary: every word of a given list (a.k.a. dictionary) is hashed and compared against the target hash.
-* Rainbow tables: the hash is looked for in a pre-computed table. It is a [time-memory trade-off](https://en.wikipedia.org/wiki/Space%E2%80%93time_tradeoff) that allows cracking hashes faster, but costing a greater amount of memory than traditional brute-force of dictionary attacks. This attack cannot work if the hashed value is salted (i.e. hashed with an additional random value as prefix/suffix, making the pre-computed table irrelevant)
+* Rainbow tables: the hash is looked for in a pre-computed table. It is a [time-memory trade-off](https://en.wikipedia.org/wiki/Space%E2%80%93time_tradeoff) that allows cracking hashes faster, but costing a greater amount of memory than traditional brute-force or dictionary attacks. This attack cannot work if the hashed value is salted (i.e. hashed with an additional random value as prefix/suffix, making the pre-computed table irrelevant)
 
 There are many other and more complex types of attacks (incremental, mask, rules, hybrid types, ...) but the major/core ones are the three above.
 
@@ -43,7 +43,7 @@ Below is a short list of the most useful hash types for Active Directory hunting
 | [ASREProast](../kerberos/roasting/asreproast.md) | 18200 |
 | [Kerberoast](../kerberos/roasting/kerberoast.md) | 13100 |
 
-### Dictionnary attack
+### Dictionary attack
 
 Below is an example of how to use hashcat for a dictionary attack.
 
@@ -56,7 +56,7 @@ hashcat --attack-mode 0 --hash-type $number $hashes_file $wordlist_file
 > [!TIP]
 > Hashcat has the ability to inject the plain passwords cracked into the dictionary and start the attack again, and this recursively until no new passwords are found. This can be done with the `--loopback` argument.
 >
-> _Nota bene: the new passwords are added to dictionnary caches that will be temporary and deleted after the bruteforce+rules+loopack attack ends._
+> _Nota bene: the new passwords are added to dictionary caches that will be temporary and deleted after the bruteforce+rules+loopack attack ends._
 
 Hashcat can also be used in a hybrid mode by combining a dictionary attack with rules that will operate transformations to the words of the list.
 

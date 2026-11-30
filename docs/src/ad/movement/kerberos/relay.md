@@ -23,7 +23,7 @@ Kerberos relay attacks are not as permissive as their NTLM versions. For the mom
 In particular, it is important to note that, due to stricter configuration of exchange signatures (particularly for the HTTP protocol), relays to the LDAP service are, for the time being, virtually impossible by default.
 
 > [!TIP]
-> For these reasons, Kerberos relay has no direct advantage over NTLM relay. Its advantage lies more in the fact that NTLM authentication can sometimes be disabled on the Active Directory domain, that the target service of the relay can only authorises Kerberos (for example, in the case of an [AD CS web enrolment service](../adcs/unsigned-endpoints.md#Web-endpoint-ESC8) that has been hardened), or that the client belongs to the [Protected Users group](https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/protected-users-security-group).
+> For these reasons, Kerberos relay has no direct advantage over NTLM relay. Its advantage lies more in the fact that NTLM authentication can sometimes be disabled on the Active Directory domain, that the target service of the relay can only authorise Kerberos (for example, in the case of an [AD CS web enrolment service](../adcs/unsigned-endpoints.md#Web-endpoint-ESC8) that has been hardened), or that the client belongs to the [Protected Users group](https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/protected-users-security-group).
 
 [krbrelayx](https://github.com/dirkjanm/krbrelayx) (Python) and [KrbRelayEx](https://github.com/decoder-it/KrbRelayEx) (C#) are great tools for relaying Kerberos authentications. Those tools setup relay clients and relay servers waiting for incoming authentications.
 
@@ -44,7 +44,7 @@ DNS is used in Kerberos authentication operations in Active Directory. In partic
 To summarise, the steps involved in such an exchange are as follows:
 
 > 1. The client queries for the Start Of Authority (SOA) record for it’s name, which indicates which server is authoritative for the domain the client is in.
-> 2. The server responds with the DNS server that is authorative, in this case the DC icorp-dc.internal.corp.
+> 2. The server responds with the DNS server that is authoritative, in this case the DC icorp-dc.internal.corp.
 > 3. The client attempts a dynamic update on the A record with their name in the zone internal.corp.
 > 4. This dynamic update is refused by the server because no authentication is provided.
 > 5. The client uses a TKEY query to negotiate a secret key for authenticated queries.
@@ -136,7 +136,7 @@ However, an attacker in a Man-in-the-Middle position can poison the DNS response
 > >
 > > _(Quentin Roland, January 27, 2025, [source](https://www.synacktiv.com/publications/abusing-multicast-poisoning-for-pre-authenticated-kerberos-relay-over-http-with))_
 >
-> Finally, most HTTP clients use the Kerberos `Negociate` package, which forces the signature to be set up. This means that even HTTP authentication cannot be relayed to LDAP.
+> Finally, most HTTP clients use the Kerberos `Negotiate` package, which forces the signature to be set up. This means that even HTTP authentication cannot be relayed to LDAP.
 
 Here are the different steps to perform the attack:
 
