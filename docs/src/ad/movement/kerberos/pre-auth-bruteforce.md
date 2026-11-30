@@ -21,7 +21,7 @@ On a side note, it is possible to enumerate domain users in a similar manner.
 
 ### Users enum
 
-[nmap](https://nmap.org/)'s `krb5-enum-users` script allows to know wether a username is valid or not (domain-wise) through a legitimate Kerberos service.
+[nmap](https://nmap.org/)'s `krb5-enum-users` script allows to know whether a username is valid or not (domain-wise) through a legitimate Kerberos service.
 
 > [!TIP]
 > A TGT request is made through an `AS-REQ` message. When an invalid username is requested, the server will respond using the Kerberos error code `KRB5KDC_ERR_C_PRINCIPAL_UNKNOWN` in the AS-REP message. When working with a valid username, either a TGT will be obtained, or an error like `KRB5KDC_ERR_PREAUTH_REQUIRED` will be raised (i.e. in this case, indicating that the user is required to perform preauthentication).

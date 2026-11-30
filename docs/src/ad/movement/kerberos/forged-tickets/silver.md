@@ -59,7 +59,7 @@ For both mimikatz and Rubeus, the `/ptt` flag is used to automatically [inject t
 
 
 > [!SUCCESS]
-> A great, stealthier, alternative to silver ticket is to [abuse S4U2self](../delegations/s4u2self-abuse.md) in order to impersonate a domain user with local admin privileges on the target machine by relying on Kerberos delegation instead of forging everything.
+> A great, stealthier, alternative to Silver Tickets is to [abuse S4U2self](../delegations/s4u2self-abuse.md) in order to impersonate a domain user with local admin privileges on the target machine by relying on Kerberos delegation instead of forging everything.
 
 ## Resources
 

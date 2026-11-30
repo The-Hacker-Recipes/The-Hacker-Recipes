@@ -25,11 +25,11 @@ Pass the Certificate is the fancy name given to the pre-authentication operation
 
 === UNIX-like
 
-From UNIX-like systems, [Dirk-jan](https://twitter.com/_dirkjan)'s [gettgtpkinit.py](https://github.com/dirkjanm/PKINITtools/blob/master/gettgtpkinit.py) from [PKINITtools](https://github.com/dirkjanm/PKINITtools/) tool to request a TGT (Ticket Granting Ticket) for the target object. That tool supports the use of the certificate in multiple forms.
+From UNIX-like systems, [Dirk-jan](https://twitter.com/_dirkjan)'s [gettgtpkinit.py](https://github.com/dirkjanm/PKINITtools/blob/master/gettgtpkinit.py) from [PKINITtools](https://github.com/dirkjanm/PKINITtools/) toolkit can be used to request a TGT (Ticket Granting Ticket) for the target object. That tool supports the use of the certificate in multiple forms.
 
 
 ```python
-# PFX certificate (file) + password (string, optionnal)
+# PFX certificate (file) + password (string, optional)
 gettgtpkinit.py -cert-pfx "PATH_TO_PFX_CERT" -pfx-pass "CERT_PASSWORD" "FQDN_DOMAIN/TARGET_SAMNAME" "TGT_CCACHE_FILE"
 
 # Base64-encoded PFX certificate (string) (password can be set)
