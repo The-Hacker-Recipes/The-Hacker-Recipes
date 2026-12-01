@@ -42,6 +42,10 @@ $LM_HASH      # LM hash (e.g., "98A1092DEADBEEF7C3D77C3D77C3D77C")
 # Attacker Variables
 $ATTACKER_IP  # Your machine's IP address (e.g., "192.168.1.100")
 $INTERFACE    # Network interface (e.g., "eth0" or "tun0")
+
+# Key Variables
+$KEY_PATH     # Path to a private key file (e.g., "./id_rsa")
+$PUBLIC_KEY   # Content of a public key (e.g., "ssh-ed25519 AAAAC3Nza...")
 ```
 
 ## Resetting variables
