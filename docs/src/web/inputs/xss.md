@@ -53,8 +53,8 @@ An XSS is not limited to `alert()` or cookie theft. Because injected JavaScript 
 First, obtain the PoC repository and enter the directory containing `myexfilxss.js`:
 
 ```bash
-git clone --depth 1 https://github.com/hack-ita/xss-internal-exfil-poc.git
-cd xss-internal-exfil-poc
+git clone --depth 1 https://github.com/hack-ita/xss-internal-exfil-poc.git "$HOME/xss-internal-exfil-poc"
+cd "$HOME/xss-internal-exfil-poc"
 ```
 
 Edit `myexfilxss.js` for your authorized lab: set `uri` to the internal URL being tested and replace the example address in `exfil.open(...)` with the address of your listener. Keep the script in this directory.
@@ -68,7 +68,7 @@ sudo ncat -klvnp 80
 In the second terminal, start the server from the cloned repository directory (the directory that contains `myexfilxss.js`):
 
 ```bash
-cd xss-internal-exfil-poc
+cd "$HOME/xss-internal-exfil-poc"
 python3 -m http.server 8000
 ```
 
