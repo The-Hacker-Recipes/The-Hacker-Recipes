@@ -1195,6 +1195,10 @@ export default defineConfig({
                             {
                                 "text": "🛠️ SOCKS proxy",
                                 "link": "/infra/pivoting/socks-proxy.md"
+                            },
+                            {
+                                "text": "🛠️ Ligolo-ng",
+                                "link": "/infra/pivoting/ligolo-ng.md"
                             }
                         ]
                     }
