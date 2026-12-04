@@ -20,8 +20,8 @@ Get the DNS servers, their records, and map the domain:\
 \-[https://dnsdumpster.com/](https://dnsdumpster.com/)\
 IP enumeration + response header from domain name:\
 \-[https://zoomeye.org](https://zoomeye.org)\
-Find subdomains:\
-\-[https://findsubdomains.com](https://findsubdomains.com)\
+Reverse IP: domains hosted on an IP with their registrar, dates and nameservers, the network and country, the /24 neighbours, and whether the IP attacked honeypots in the last 48 hours:\
+\-[https://netapi.com/lookup-ip/](https://netapi.com/lookup-ip/)\
 Find technologies used and versions of a webapp:\
 \-[https://github.com/urbanadventurer/WhatWeb](https://github.com/urbanadventurer/WhatWeb)
 
