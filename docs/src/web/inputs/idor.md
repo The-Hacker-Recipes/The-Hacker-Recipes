@@ -38,3 +38,5 @@ While self-XSS are usually out-of-scope in bug bounty programs, and considered i
 [https://portswigger.net/web-security/access-control/idor](https://portswigger.net/web-security/access-control/idor)
 
 [https://www.bugcrowd.com/blog/how-to-find-idor-insecure-direct-object-reference-vulnerabilities-for-large-bounty-rewards/](https://www.bugcrowd.com/blog/how-to-find-idor-insecure-direct-object-reference-vulnerabilities-for-large-bounty-rewards/)
+
+[https://vokecyber.com/resources/tenant-isolation-testing-checklist/](https://vokecyber.com/resources/tenant-isolation-testing-checklist/)
